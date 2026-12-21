@@ -217,7 +217,7 @@ input:focus,select:focus{outline:1.5px solid var(--ink);outline-offset:-1px}
 .ctr .fgrid{margin-top:10px}
 @media(max-width:760px){.zero{grid-template-columns:minmax(0,1fr)}.zero .side{padding:16px 0 0;border-left:0;border-top:1px solid color-mix(in srgb,var(--amx) 25%,var(--card))}.fgrid.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid.f4 .acts{grid-column:1/-1}}
 [hidden]{display:none!important}
-/* Login: o mesmo do Minhas Economias */
+/* Login: o mesmo da Carteira */
 dialog.login{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:26px 24px 22px;width:min(360px,calc(100vw - 32px))}
 dialog.login::backdrop{background:var(--bg)}
 .login form{display:block;padding:0;margin:0;background:none;border-radius:0}
@@ -240,7 +240,7 @@ dialog.login::backdrop{background:var(--bg)}
 </div></header>
 <main class="band"><div class="wrap"><p class="status" id="status"></p><div id="view"></div></div></main>
 <dialog class="login" id="login"><form id="flogin" method="dialog">
-  <h2>MAIA</h2><p class="lsub">FAMILY OFFICE</p><p class="lnote">Mesmo login do Minhas Economias</p>
+  <h2>MAIA</h2><p class="lsub">FAMILY OFFICE</p><p class="lnote">Mesmo login da Carteira</p>
   <label>Email<input type="email" name="email" autocomplete="username" required></label>
   <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
   <p class="lerro" id="lerro"></p>
@@ -640,7 +640,7 @@ const anda=d=>{const k=ano*12+sel+d;ano=Math.floor(k/12);sel=k%12;ed=null;del=nu
 $('prev').onclick=()=>anda(-1);
 $('next').onclick=()=>anda(1);
 render(true);
-/* Login: o mesmo do Minhas Economias. Fica salvo no aparelho depois da primeira vez. */
+/* Login: o mesmo da Carteira. Fica salvo no aparelho depois da primeira vez. */
 function pedeLogin(){
   return new Promise(ok=>{
     const d=$('login'),f=$('flogin');d.showModal();
