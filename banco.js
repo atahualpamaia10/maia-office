@@ -1,7 +1,7 @@
 /* Maia Family Office: banco no Supabase (o mesmo do Minhas Economias, mesmo login).
    Uma tabela, office_docs, com um documento por linha (colecao, id, data).
    Imita o banco do artifact (doc().set/delete/onSnapshot, collection().add/onSnapshot),
-   então a página segue igual. Recarrega tudo ao voltar pro app. */
+   então a página segue igual. Recarrega tudo ao voltar pro app e quando o banco avisa de mudança. */
 const Banco = (() => {
   const TABELA = 'office_docs';
   const sb = supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.key);
@@ -65,9 +65,19 @@ const Banco = (() => {
     },
   };
 
+  // ao vivo: o que o Claude (ou o outro aparelho) gravar aparece sem recarregar a página
+  let canal = null;
+  function aoVivo() {
+    if (canal || !userId) return;
+    canal = sb.channel('docs').on('postgres_changes',
+      { event: '*', schema: 'public', table: TABELA, filter: 'user_id=eq.' + userId },
+      () => { clearTimeout(agendado); agendado = setTimeout(recarrega, 300); }).subscribe();
+  }
+
   async function sessao() {
     const { data } = await sb.auth.getSession();
     userId = data.session ? data.session.user.id : null;
+    aoVivo();
     return data.session;
   }
   async function entra(email, senha) {
