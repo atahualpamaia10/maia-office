@@ -671,8 +671,11 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 <script>
 if('serviceWorker' in navigator){
   /* versão nova assumiu: recarrega (na primeira visita não, pra não apagar o login) */
-  const tinha=!!navigator.serviceWorker.controller;let trocou;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!tinha||trocou)return;trocou=true;location.reload()});
-  navigator.serviceWorker.register('sw.js');
+  /* volta pro app: procura versão nova; recarrega só quando não tem pop-up, edição ou campo aberto */
+  const ocupado=()=>!!document.querySelector('dialog[open],[role=dialog]')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')||!!document.querySelector('form[data-col=itens],form[data-col=fixos]');
+  const recarrega=()=>ocupado()?setTimeout(recarrega,1000):location.reload();
+  const tinha=!!navigator.serviceWorker.controller;let trocou;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!tinha||trocou)return;trocou=true;recarrega()});
+  navigator.serviceWorker.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()}));
 }
 </script>
 </body>
